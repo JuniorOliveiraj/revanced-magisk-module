@@ -29,7 +29,7 @@ build-mode = "apk"
 patches-source = "pablobaro/pablobaro-morphe-patches"
 rv-brand = "Pablobaro"
 arch = "arm64-v8a"
-uptodown-dlurl = "https://spotify.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.net/spotify-app/com.spotify.music"
 enable-update-checks = false
 
 [Reddit-Morphe]

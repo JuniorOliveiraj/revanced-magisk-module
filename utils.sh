@@ -5,7 +5,7 @@ CWD=$(pwd)
 TEMP_DIR="temp"
 BIN_DIR="bin"
 BUILD_DIR="build"
-DL_SRCS=("direct" "archive" "apkmirror" "uptodown")
+DL_SRCS=("direct" "archive" "apkmirror" "apkpure")
 
 if [ "${GH_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GH_TOKEN}"; else GH_HEADER=; fi
 if [ "${GH_REPO-}" ]; then GITHUB_REPOSITORY="${GH_REPO}"; fi
@@ -532,6 +532,29 @@ dl_uptodown() {
 	fi
 }
 get_uptodown_pkg_name() { $HTMLQ --text "tr.full:nth-child(1) > td:nth-child(3)" <<<"$__UPTODOWN_RESP_PKG__"; }
+
+# -------------------- apkpure --------------------
+# the url is the app page and must end with the package name
+get_apkpure_resp() {
+	__APKPURE_URL__=$1
+	__APKPURE_PKG_NAME__=${1##*/}
+}
+get_apkpure_pkg_name() { echo "$__APKPURE_PKG_NAME__"; }
+get_apkpure_vers() { req "${__APKPURE_URL__}/versions" - | grep -o 'data-dt-version="[0-9.]*"' | cut -d'"' -f2 | awk '!seen[$0]++'; }
+dl_apkpure() {
+	local url=$1 version=${2// /} output=$3
+	version=${version#v}
+	local resp dlurl pkg_name=${url##*/}
+	resp=$(req "${url}/download/${version}" -) || return 1
+	# only take the plain APK link that is labeled with the requested version
+	dlurl=$(tr '\r\n' '  ' <<<"$resp" | grep -o '<a [^>]*>' | grep -F "data-dt-version=\"${version}\"" |
+		grep -o "https://d\.apkpure\.net/b/APK/${pkg_name}?[^\"]*" | head -1 | sed 's/&amp;/\&/g')
+	if [ -z "$dlurl" ]; then
+		epr "No APK of ${pkg_name} ${version} found on apkpure"
+		return 1
+	fi
+	req "$dlurl" "$output"
+}
 
 # -------------------- archive --------------------
 dl_archive() {
