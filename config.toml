@@ -23,6 +23,16 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
 enable-update-checks = false
 
+[Spotify]
+app-name = "Spotify"
+build-mode = "apk"
+patches-source = "pablobaro/pablobaro-morphe-patches"
+rv-brand = "Pablobaro"
+arch = "arm64-v8a"
+dpi = "120-640dpi"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/spotify-ab/spotify-music-podcasts"
+enable-update-checks = false
+
 [Reddit-Morphe]
 enabled = false
 app-name = "Reddit"
