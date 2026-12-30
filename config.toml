@@ -23,16 +23,6 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
 enable-update-checks = false
 
-[Spotify]
-app-name = "Spotify"
-build-mode = "apk"
-patches-source = "pablobaro/pablobaro-morphe-patches"
-rv-brand = "Pablobaro"
-arch = "arm64-v8a"
-dpi = "120-640dpi"
-direct-dlurl = "https://github.com/JuniorOliveiraj/revanced-magisk-module/releases/download/stock/com.spotify.music-9.1.94.1929-arm64-v8a.apk"
-enable-update-checks = false
-
 [Reddit-Morphe]
 enabled = false
 app-name = "Reddit"
