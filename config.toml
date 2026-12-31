@@ -28,6 +28,7 @@ app-name = "Spotify"
 build-mode = "apk"
 patches-source = "pablobaro/pablobaro-morphe-patches"
 rv-brand = "Pablobaro"
+included-patches = "'Hide ad views' 'Disable ad breaks' 'Hide context menu upsells' 'Custom theme'"
 arch = "arm64-v8a"
 apkpure-dlurl = "https://apkpure.net/spotify-app/com.spotify.music"
 enable-update-checks = false
